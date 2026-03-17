@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Farm2Fork — Trade Fresh, Trade Smart</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --soil:   #1a1208;
+      --bark:   #2e1f0a;
+      --moss:   #3d5a2e;
+      --leaf:   #5c8a3c;
+      --sprout: #8cc63f;
+      --lime:   #c5e84a;
+      --cream:  #f7f1e3;
+      --sand:   #e8dcc8;
+      --tomato: #e05c2e;
+      --amber:  #f5a623;
+      --sky:    #d4ede8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--soil);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ─────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 5vw;
+      background: rgba(247,241,227,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(93,138,60,0.15);
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 900;
+      color: var(--soil); letter-spacing: -0.02em;
+    }
+    .logo span { color: var(--leaf); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.88rem; font-weight: 500; letter-spacing: 0.04em;
+      color: var(--bark); text-decoration: none; text-transform: uppercase;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--leaf); }
+    .nav-cta {
+      background: var(--soil); color: var(--lime);
+      border: none; border-radius: 2rem; padding: 0.6rem 1.5rem;
+      font-family: 'DM Sans', sans-serif; font-size: 0.88rem; font-weight: 500;
+      cursor: pointer; letter-spacing: 0.04em; text-transform: uppercase;
+      transition: background .2s, transform .15s;
+    }
+    .nav-cta:hover { background: var(--moss); transform: translateY(-1px); }
+
+    /* ── HERO ────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 0 5vw;
+      padding-top: 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Organic background blobs */
+    .hero::before {
+      content: '';
+      position: absolute; top: -10%; right: -5%;
+      width: 55vw; height: 55vw; max-width: 700px; max-height: 700px;
+      background: radial-gradient(ellipse, rgba(140,198,63,0.18) 0%, transparent 70%);
+      border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%;
+      animation: blobFloat 8s ease-in-out infinite;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: 5%; left: -8%;
+      width: 40vw; height: 40vw; max-width: 500px; max-height: 500px;
+      background: radial-gradient(ellipse, rgba(245,166,35,0.13) 0%, transparent 70%);
+      border-radius: 40% 60% 30% 70% / 60% 40% 60% 40%;
+      animation: blobFloat 11s ease-in-out infinite reverse;
+    }
+    @keyframes blobFloat {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      33% { transform: translate(20px, -30px) rotate(5deg); }
+      66% { transform: translate(-15px, 20px) rotate(-3deg); }
+    }
+
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 4rem 2rem 4rem 0;
+      position: relative; z-index: 2;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--lime); color: var(--soil);
+      border-radius: 2rem; padding: 0.35rem 1rem;
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em;
+      text-transform: uppercase; margin-bottom: 1.8rem;
+      width: fit-content;
+      animation: fadeUp .6s ease both;
+    }
+    .hero-badge::before { content: '🌱'; font-size: 0.9rem; }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 5.5vw, 5.2rem);
+      line-height: 1.05; font-weight: 900;
+      letter-spacing: -0.03em;
+      color: var(--soil);
+      animation: fadeUp .7s .1s ease both;
+    }
+    h1 em {
+      font-style: italic; color: var(--leaf);
+      display: block;
+    }
+    .hero-sub {
+      font-size: 1.1rem; font-weight: 300; line-height: 1.7;
+      color: var(--bark); max-width: 480px;
+      margin: 1.8rem 0 2.6rem;
+      animation: fadeUp .7s .2s ease both;
+    }
+    .hero-actions {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp .7s .3s ease both;
+    }
+    .btn-primary {
+      background: var(--soil); color: var(--lime);
+      border: none; border-radius: 3rem;
+      padding: 0.9rem 2.2rem;
+      font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 500;
+      cursor: pointer; letter-spacing: 0.02em;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(26,18,8,0.2);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(26,18,8,0.28); }
+    .btn-outline {
+      background: transparent; color: var(--soil);
+      border: 2px solid var(--soil); border-radius: 3rem;
+      padding: 0.9rem 2.2rem;
+      font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 500;
+      cursor: pointer; letter-spacing: 0.02em;
+      transition: background .2s, color .2s;
+    }
+    .btn-outline:hover { background: var(--soil); color: var(--lime); }
+
+    .hero-stats {
+      display: flex; gap: 2.5rem; margin-top: 3.5rem;
+      animation: fadeUp .7s .4s ease both;
+    }
+    .stat-item { display: flex; flex-direction: column; gap: 0.15rem; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem; font-weight: 700; color: var(--soil);
+    }
+    .stat-label { font-size: 0.78rem; font-weight: 400; color: #7a6a55; letter-spacing: 0.04em; text-transform: uppercase; }
+
+    /* Hero right — visual card stack */
+    .hero-right {
+      display: flex; align-items: center; justify-content: center;
+      position: relative; z-index: 2;
+      padding: 4rem 0;
+      animation: fadeIn .9s .3s ease both;
+    }
+    .card-stack {
+      position: relative; width: 340px; height: 460px;
+    }
+    .card {
+      position: absolute; border-radius: 20px;
+      box-shadow: 0 12px 40px rgba(26,18,8,0.14);
+      overflow: hidden;
+    }
+    .card-bg {
+      width: 300px; height: 420px;
+      background: linear-gradient(135deg, var(--moss) 0%, var(--leaf) 60%, var(--sprout) 100%);
+      top: 20px; left: 20px;
+      transform: rotate(-5deg);
+      display: flex; flex-direction: column;
+      padding: 2rem;
+      color: white;
+    }
+    .card-bg h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    .card-bg p { font-size: 0.85rem; opacity: 0.85; font-weight: 300; }
+    .veggie-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0.6rem; margin-top: auto;
+    }
+    .veggie-chip {
+      background: rgba(255,255,255,0.18); border-radius: 10px;
+      padding: 0.5rem 0.7rem;
+      font-size: 0.8rem; font-weight: 500;
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+
+    .card-front {
+      width: 280px; height: 360px;
+      background: var(--cream); border: 1px solid var(--sand);
+      top: 50px; left: 10px;
+      padding: 1.5rem;
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+    .card-front-header {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .card-front-header span {
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.05em;
+      text-transform: uppercase; color: #7a6a55;
+    }
+    .live-dot {
+      display: flex; align-items: center; gap: 0.35rem;
+      font-size: 0.72rem; font-weight: 500; color: var(--leaf);
+    }
+    .live-dot::before {
+      content: '';
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--leaf);
+      box-shadow: 0 0 0 3px rgba(92,138,60,0.25);
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(92,138,60,0.25); }
+      50% { box-shadow: 0 0 0 6px rgba(92,138,60,0.1); }
+    }
+    .price-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.7rem 0.8rem;
+      background: var(--sand); border-radius: 10px;
+    }
+    .price-row .name { font-size: 0.9rem; font-weight: 500; color: var(--soil); }
+    .price-row .price {
+      font-family: 'DM Mono', monospace; font-size: 0.9rem;
+      font-weight: 500; color: var(--moss);
+    }
+    .price-row .change {
+      font-size: 0.72rem; font-weight: 500;
+      padding: 0.15rem 0.45rem; border-radius: 6px;
+    }
+    .up { background: rgba(140,198,63,0.2); color: var(--moss); }
+    .down { background: rgba(224,92,46,0.15); color: var(--tomato); }
+
+    .card-tag {
+      width: 160px; height: 70px;
+      background: var(--lime); border-radius: 14px;
+      bottom: 10px; right: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 0.1rem;
+      animation: floatTag 4s ease-in-out infinite;
+    }
+    @keyframes floatTag {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .card-tag .big { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--soil); }
+    .card-tag .small { font-size: 0.68rem; font-weight: 500; color: #3a3020; letter-spacing: 0.04em; text-transform: uppercase; }
+
+    /* ── MARQUEE ─────────────────────────────── */
+    .marquee-wrap {
+      background: var(--soil); color: var(--lime);
+      padding: 0.9rem 0; overflow: hidden;
+      border-top: 2px solid var(--bark);
+      border-bottom: 2px solid var(--bark);
+    }
+    .marquee-track {
+      display: flex; gap: 0; width: max-content;
+      animation: scroll 22s linear infinite;
+    }
+    @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .marquee-item {
+      display: flex; align-items: center; gap: 0.7rem;
+      padding: 0 2.5rem;
+      font-family: 'DM Mono', monospace; font-size: 0.85rem; font-weight: 500;
+      white-space: nowrap;
+    }
+    .marquee-item .ticker { color: #8a9e7a; }
+    .marquee-item .price-up { color: var(--lime); }
+    .marquee-item .price-dn { color: var(--tomato); }
+    .marquee-sep { color: var(--bark); }
+
+    /* ── FEATURES ────────────────────────────── */
+    .features {
+      padding: 7rem 5vw;
+      position: relative;
+    }
+    .section-label {
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--leaf);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 900; line-height: 1.15;
+      color: var(--soil); max-width: 520px;
+      letter-spacing: -0.02em; margin-bottom: 4rem;
+    }
+    .section-title em { font-style: italic; color: var(--leaf); }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .feature-card {
+      background: white; border: 1px solid var(--sand);
+      border-radius: 20px; padding: 2.2rem;
+      transition: transform .25s, box-shadow .25s;
+      position: relative; overflow: hidden;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--leaf), var(--lime));
+      opacity: 0; transition: opacity .25s;
+    }
+    .feature-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(26,18,8,0.1); }
+    .feature-card:hover::before { opacity: 1; }
+    .feature-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin-bottom: 1.4rem;
+    }
+    .icon-green { background: rgba(92,138,60,0.1); }
+    .icon-amber { background: rgba(245,166,35,0.1); }
+    .icon-red   { background: rgba(224,92,46,0.1); }
+    .icon-sky   { background: rgba(212,237,232,0.6); }
+    .icon-lime  { background: rgba(197,232,74,0.2); }
+    .icon-soil  { background: rgba(46,31,10,0.08); }
+    .feature-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem; font-weight: 700; margin-bottom: 0.7rem;
+      color: var(--soil);
+    }
+    .feature-card p { font-size: 0.92rem; line-height: 1.65; color: #5a4a35; font-weight: 300; }
+
+    /* ── HOW IT WORKS ────────────────────────── */
+    .how {
+      background: var(--soil);
+      padding: 7rem 5vw;
+      color: var(--cream);
+      position: relative; overflow: hidden;
+    }
+    .how::before {
+      content: '';
+      position: absolute; top: -20%; right: -10%;
+      width: 60vw; height: 60vw; max-width: 700px; max-height: 700px;
+      background: radial-gradient(ellipse, rgba(92,138,60,0.12) 0%, transparent 65%);
+      border-radius: 50%;
+    }
+    .how .section-title { color: var(--cream); max-width: 600px; }
+    .how .section-title em { color: var(--lime); }
+    .steps {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem; position: relative; z-index: 2;
+    }
+    .step {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px; padding: 2rem;
+      transition: background .2s;
+    }
+    .step:hover { background: rgba(255,255,255,0.07); }
+    .step-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem; font-weight: 900;
+      color: rgba(197,232,74,0.25); line-height: 1;
+      margin-bottom: 1rem;
+    }
+    .step h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 700;
+      color: var(--lime); margin-bottom: 0.6rem;
+    }
+    .step p { font-size: 0.88rem; line-height: 1.65; color: rgba(247,241,227,0.65); font-weight: 300; }
+
+    /* ── PRICING ─────────────────────────────── */
+    .pricing {
+      padding: 7rem 5vw;
+      background: var(--sky);
+    }
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem; max-width: 900px;
+    }
+    .price-card {
+      background: white; border-radius: 20px;
+      padding: 2.2rem; border: 2px solid transparent;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .price-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(26,18,8,0.1); }
+    .price-card.featured {
+      background: var(--soil); color: var(--cream);
+      border-color: var(--leaf);
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(26,18,8,0.25);
+    }
+    .plan-name {
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--leaf); margin-bottom: 0.5rem;
+    }
+    .price-card.featured .plan-name { color: var(--lime); }
+    .plan-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem; font-weight: 900; color: var(--soil); line-height: 1;
+    }
+    .price-card.featured .plan-price { color: var(--lime); }
+    .plan-period { font-size: 0.85rem; color: #7a6a55; margin-bottom: 1.5rem; }
+    .price-card.featured .plan-period { color: rgba(247,241,227,0.6); }
+    .plan-features { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 2rem; }
+    .plan-features li { font-size: 0.88rem; display: flex; align-items: flex-start; gap: 0.6rem; color: #3a2d1c; font-weight: 400; }
+    .price-card.featured .plan-features li { color: rgba(247,241,227,0.85); }
+    .plan-features li::before { content: '✓'; color: var(--leaf); font-weight: 700; flex-shrink: 0; }
+    .price-card.featured .plan-features li::before { color: var(--lime); }
+    .btn-plan {
+      width: 100%; padding: 0.8rem; border-radius: 3rem; border: 2px solid var(--soil);
+      background: transparent; color: var(--soil);
+      font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 500;
+      cursor: pointer; transition: background .2s, color .2s;
+    }
+    .btn-plan:hover { background: var(--soil); color: var(--lime); }
+    .price-card.featured .btn-plan {
+      background: var(--lime); border-color: var(--lime); color: var(--soil);
+    }
+    .price-card.featured .btn-plan:hover { background: var(--sprout); border-color: var(--sprout); }
+
+    /* ── TESTIMONIALS ────────────────────────── */
+    .testimonials {
+      padding: 7rem 5vw;
+      background: var(--cream);
+    }
+    .testi-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .testi-card {
+      background: white; border: 1px solid var(--sand);
+      border-radius: 18px; padding: 2rem;
+    }
+    .testi-quote {
+      font-family: 'Playfair Display', serif; font-size: 1.05rem; font-style: italic;
+      line-height: 1.65; color: var(--soil); margin-bottom: 1.5rem;
+    }
+    .testi-author { display: flex; align-items: center; gap: 0.9rem; }
+    .testi-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--moss); display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .testi-name { font-size: 0.88rem; font-weight: 500; color: var(--soil); }
+    .testi-role { font-size: 0.78rem; color: #7a6a55; }
+
+    /* ── CTA BANNER ──────────────────────────── */
+    .cta-banner {
+      margin: 0 5vw 6rem;
+      background: linear-gradient(135deg, var(--moss) 0%, var(--leaf) 50%, var(--sprout) 100%);
+      border-radius: 28px; padding: 5rem 6vw;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 2rem; flex-wrap: wrap;
+      position: relative; overflow: hidden;
+    }
+    .cta-banner::before {
+      content: '';
+      position: absolute; top: -30%; right: -5%;
+      width: 400px; height: 400px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 40% 60% 70% 30% / 50% 40% 60% 50%;
+    }
+    .cta-banner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 900; color: white; line-height: 1.2;
+      letter-spacing: -0.02em; max-width: 480px;
+    }
+    .cta-banner h2 em { font-style: italic; color: var(--lime); }
+    .cta-right { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; }
+    .btn-white {
+      background: white; color: var(--soil);
+      border: none; border-radius: 3rem; padding: 0.9rem 2.2rem;
+      font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 500;
+      cursor: pointer; transition: transform .2s;
+    }
+    .btn-white:hover { transform: translateY(-2px); }
+    .cta-note { font-size: 0.82rem; color: rgba(255,255,255,0.7); }
+
+    /* ── FOOTER ──────────────────────────────── */
+    footer {
+      background: var(--soil); color: var(--cream);
+      padding: 4rem 5vw 2.5rem;
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem; padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-brand .logo { font-size: 1.4rem; display: block; margin-bottom: 1rem; }
+    .footer-brand p { font-size: 0.88rem; color: rgba(247,241,227,0.55); line-height: 1.7; max-width: 260px; font-weight: 300; }
+    .footer-col h4 {
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--lime); margin-bottom: 1.2rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+    .footer-col ul li a {
+      font-size: 0.88rem; color: rgba(247,241,227,0.55); text-decoration: none;
+      transition: color .2s; font-weight: 300;
+    }
+    .footer-col ul li a:hover { color: var(--lime); }
+    .footer-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 2rem; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-bottom p { font-size: 0.82rem; color: rgba(247,241,227,0.35); }
+
+    /* ── ANIMATIONS ──────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* ── RESPONSIVE ──────────────────────────── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: 100px; }
+      .hero-right { display: none; }
+      .features-grid, .steps, .pricing-grid, .testi-grid { grid-template-columns: 1fr 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .features-grid, .steps, .pricing-grid, .testi-grid { grid-template-columns: 1fr; }
+      .price-card.featured { transform: none; }
+      .footer-top { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Farm<span>2</span>Fork</div>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <button class="nav-cta">Join Free</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">Now live in 12 states</div>
+    <h1>
+      Where Fresh<br>
+      <em>Meets Fair</em><br>
+      Trade.
+    </h1>
+    <p class="hero-sub">
+      Farm2Fork connects small vegetable vendors to trade excess stock, get live price updates, and find wholesale buyers — all in one place.
+    </p>
+    <div class="hero-actions">
+      <button class="btn-primary">Start Trading Free →</button>
+      <button class="btn-outline">Watch Demo</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">4,200+</span>
+        <span class="stat-label">Active Vendors</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">₹2.1Cr</span>
+        <span class="stat-label">Traded Monthly</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">92%</span>
+        <span class="stat-label">Less Waste</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="card-stack">
+      <!-- Back card -->
+      <div class="card card-bg">
+        <h3>Today's Wholesale Market</h3>
+        <p>Live rates updated every 15 min</p>
+        <div class="veggie-grid">
+          <div class="veggie-chip">🍅 Tomato</div>
+          <div class="veggie-chip">🥦 Broccoli</div>
+          <div class="veggie-chip">🧅 Onion</div>
+          <div class="veggie-chip">🌽 Corn</div>
+          <div class="veggie-chip">🥕 Carrot</div>
+          <div class="veggie-chip">🥬 Spinach</div>
+        </div>
+      </div>
+      <!-- Front price card -->
+      <div class="card card-front">
+        <div class="card-front-header">
+          <span>Live Prices</span>
+          <span class="live-dot">Live</span>
+        </div>
+        <div class="price-row">
+          <span class="name">🍅 Tomato</span>
+          <span class="price">₹18/kg</span>
+          <span class="change up">▲ 6%</span>
+        </div>
+        <div class="price-row">
+          <span class="name">🧅 Onion</span>
+          <span class="price">₹22/kg</span>
+          <span class="change down">▼ 3%</span>
+        </div>
+        <div class="price-row">
+          <span class="name">🥦 Broccoli</span>
+          <span class="price">₹45/kg</span>
+          <span class="change up">▲ 2%</span>
+        </div>
+        <div class="price-row">
+          <span class="name">🥕 Carrot</span>
+          <span class="price">₹30/kg</span>
+          <span class="change up">▲ 1%</span>
+        </div>
+      </div>
+      <!-- Floating tag -->
+      <div class="card card-tag">
+        <span class="big">47 kg</span>
+        <span class="small">Listed today</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE TICKER -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item"><span class="ticker">TOM</span><span class="price-up">₹18.50 ▲ 6.2%</span></div>
+    <div class="marquee-item marquee-sep">·</div>
+    <div class="marquee-item"><span class="ticker">ONI</span><span class="price-dn">₹22.00 ▼ 3.0%</span></div>
+    <div class="marquee-item marquee-sep">·</div>
+    <div class="marquee-item"><span class="ticker">POT</span><span class="price-up">₹14.20 ▲ 1.4%</span></div>
+    <div class="marquee-item marquee-sep">·</div>
+    <div class="marquee-item"><span class="ticker">CAR</span><span class="price-up">₹30.00 ▲ 1.2%</span></div>
+    <div class="marquee-item marquee-sep">·</div>
+    <div class="marquee-item"><span class="ticker">BRC</span><span class="price-up">₹45.00 ▲ 2.1%</span></div>
+    <div class="marquee-item marquee-sep">·</div>
+    <div class="marquee-item"><span class="ticker">CAB</span><span class="price-dn">₹12.50 ▼ 0.8%</span></div>
+    <div class="marquee-item marquee-sep">·</div>
+    <div class="marquee-item"><span class="ticker">SPN</span><span class="price-up">₹28.00 ▲ 4.5%</span></div>
+    <div class="marquee-item marquee-sep">·</div>
+    <div class="marquee-item"><span class="ticker">GAR</span><span class="price-up">₹90.00 ▲ 0.5%</span></div>
+    <div class="marquee-item marquee-sep">·</div>
+    <!-- Duplicate for seamless loop -->
+    <div class="marquee-item"><span class="ticker">TOM</span><span class="price-up">₹18.50 ▲ 6.2%</span></div>
+    <div class="marquee-item marquee-sep">·</div>
+    <div class="marquee-item"><span class="ticker">ONI</span><span class="price-dn">₹22.00 ▼ 3.0%</span></div>
+    <div class="marquee-item marquee-sep">·</div>
+    <div class="marquee-item"><span class="ticker">POT</span><span class="price-up">₹14.20 ▲ 1.4%</span></div>
+    <div class="marquee-item marquee-sep">·</div>
+    <div class="marquee-item"><span class="ticker">CAR</span><span class="price-up">₹30.00 ▲ 1.2%</span></div>
+    <div class="marquee-item marquee-sep">·</div>
+    <div class="marquee-item"><span class="ticker">BRC</span><span class="price-up">₹45.00 ▲ 2.1%</span></div>
+    <div class="marquee-item marquee-sep">·</div>
+    <div class="marquee-item"><span class="ticker">CAB</span><span class="price-dn">₹12.50 ▼ 0.8%</span></div>
+    <div class="marquee-item marquee-sep">·</div>
+    <div class="marquee-item"><span class="ticker">SPN</span><span class="price-up">₹28.00 ▲ 4.5%</span></div>
+    <div class="marquee-item marquee-sep">·</div>
+    <div class="marquee-item"><span class="ticker">GAR</span><span class="price-up">₹90.00 ▲ 0.5%</span></div>
+    <div class="marquee-item marquee-sep">·</div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <p class="section-label">What we offer</p>
+  <h2 class="section-title">Everything a vendor needs to <em>thrive</em></h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon icon-green">♻️</div>
+      <h3>Trade Excess Stock</h3>
+      <p>List your surplus vegetables in seconds. Find nearby vendors or wholesalers ready to buy before your produce spoils.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon icon-amber">📈</div>
+      <h3>Real-Time Price Feed</h3>
+      <p>Live mandi rates aggregated from 200+ markets, updated every 15 minutes. Never sell below market again.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon icon-sky">🤝</div>
+      <h3>Wholesale Connect</h3>
+      <p>Verified wholesale buyers in your district. Place bulk offers, negotiate, and close deals — all in-app.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon icon-lime">🗺️</div>
+      <h3>Hyperlocal Map</h3>
+      <p>See who's selling what within 5 km. Discover vendors with complementary stock and coordinate pickup on the go.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon icon-red">🔔</div>
+      <h3>Smart Alerts</h3>
+      <p>Set price triggers and get notified the moment tomatoes hit your target rate — or when a buyer matches your listing.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon icon-soil">📊</div>
+      <h3>Earnings Dashboard</h3>
+      <p>Track your trades, net earnings, and waste saved over time. Simple insights that help you make better stocking decisions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <p class="section-label" style="color:rgba(197,232,74,0.7)">How it works</p>
+  <h2 class="section-title">From surplus to sold in <em>four steps</em></h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h3>Create Your Profile</h3>
+      <p>Sign up as a vendor or wholesaler in under 2 minutes. Verify your location and market stall details.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h3>List Your Surplus</h3>
+      <p>Snap a photo, enter the weight and your asking price. Your listing goes live to buyers in your area instantly.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h3>Get Matched</h3>
+      <p>Our smart matching engine connects you with nearby buyers, or you can browse the live marketplace yourself.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <h3>Trade & Get Paid</h3>
+      <p>Confirm the deal in-app, arrange pickup or delivery, and receive payment directly to your UPI or bank account.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <p class="section-label">Pricing</p>
+  <h2 class="section-title">Simple plans for <em>every size</em></h2>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <p class="plan-name">Seedling</p>
+      <p class="plan-price">Free</p>
+      <p class="plan-period">Forever free</p>
+      <ul class="plan-features">
+        <li>Up to 5 listings/month</li>
+        <li>Live price feed (basic)</li>
+        <li>Vendor directory access</li>
+        <li>Community support</li>
+      </ul>
+      <button class="btn-plan">Get Started</button>
+    </div>
+    <div class="price-card featured">
+      <p class="plan-name">Grower</p>
+      <p class="plan-price">₹299</p>
+      <p class="plan-period">per month</p>
+      <ul class="plan-features">
+        <li>Unlimited listings</li>
+        <li>Real-time price alerts</li>
+        <li>Wholesale buyer connect</li>
+        <li>Hyperlocal map view</li>
+        <li>Earnings dashboard</li>
+        <li>Priority support</li>
+      </ul>
+      <button class="btn-plan">Start Free Trial</button>
+    </div>
+    <div class="price-card">
+      <p class="plan-name">Wholesaler</p>
+      <p class="plan-price">₹799</p>
+      <p class="plan-period">per month</p>
+      <ul class="plan-features">
+        <li>Everything in Grower</li>
+        <li>Bulk bid tools</li>
+        <li>Verified buyer badge</li>
+        <li>API price data access</li>
+        <li>Dedicated account manager</li>
+      </ul>
+      <button class="btn-plan">Contact Sales</button>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <p class="section-label">Testimonials</p>
+  <h2 class="section-title" style="margin-bottom:3rem">Vendors <em>love</em> Farm2Fork</h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <p class="testi-quote">"I used to throw away 20 kg of tomatoes every week. Now I sell that surplus through Farm2Fork before it even goes soft. Life-changing."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👨‍🌾</div>
+        <div>
+          <p class="testi-name">Ramesh Kumar</p>
+          <p class="testi-role">Vegetable Vendor, Pune</p>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <p class="testi-quote">"The live price feed alone saved me from underselling during the onion shortage. I check Farm2Fork before I even open my stall each morning."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👩‍🌾</div>
+        <div>
+          <p class="testi-name">Meena Devi</p>
+          <p class="testi-role">Mandi Trader, Jaipur</p>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <p class="testi-quote">"As a wholesaler I've sourced from 40 new small vendors I'd never have found otherwise. The quality is great and the pricing is fair for everyone."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">🏪</div>
+        <div>
+          <p class="testi-name">Suresh Agarwal</p>
+          <p class="testi-role">Wholesale Buyer, Mumbai</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <h2>Ready to stop wasting and <em>start earning</em>?</h2>
+  <div class="cta-right">
+    <button class="btn-white">Join 4,200 Vendors Free →</button>
+    <span class="cta-note">No credit card needed</span>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="logo">Farm<span>2</span>Fork</span>
+      <p>Reducing food waste and empowering small vendors across India through smarter, fairer trade.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <ul>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Mobile App</a></li>
+        <li><a href="#">API Access</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press Kit</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Help Centre</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Farm2Fork Technologies Pvt. Ltd. All rights reserved.</p>
+    <p>Made with 🌱 for India's farmers &amp; vendors</p>
+  </div>
+</footer>
+
+</body>
+</html>
